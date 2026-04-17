@@ -1,0 +1,35 @@
+{
+  "info": { 
+    "name": "Games API - SQLite Auth", 
+    "schema": "[https://schema.getpostman.com/json/collection/v2.1.0/collection.json](https://schema.getpostman.com/json/collection/v2.1.0/collection.json)" },
+  "item": [
+    {
+      "name": "1. Login (Gerar JWT)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": { "mode": "raw", "raw": "{\"usuario\": \"admin\", \"senha\": \"123\"}" },
+        "url": { "raw": "http://localhost:3000/api/login", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api", "login"] }
+      }
+    },
+    {
+      "name": "2. Listar Jogos (Paginação/Filtros/JOIN)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:3000/api/jogos?ordem=preco&page=1&limit=5", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api", "jogos"], "query": [{"key": "ordem", "value": "preco"}, {"key": "page", "value": "1"}, {"key": "limit", "value": "5"}] }
+      }
+    },
+    {
+      "name": "3. Criar Jogo (Com Token)",
+      "request": {
+        "method": "POST",
+        "header": [
+            {"key": "Content-Type", "value": "application/json"},
+            {"key": "Authorization", "value": "Bearer COLE_SEU_TOKEN_AQUI"}
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"titulo\": \"Novo Teste\",\n  \"genero\": \"RPG\",\n  \"plataforma\": \"PC\",\n  \"ano\": 2025,\n  \"preco\": 300.0,\n  \"desenvolvedoraId\": 1\n}" },
+        "url": { "raw": "http://localhost:3000/api/jogos", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api", "jogos"] }
+      }
+    }
+  ]
+}
